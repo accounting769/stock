@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stock Adjustment System</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #eef1f5;
+        }
+
+        .topbar {
+            background: #1f2d3d;
+            color: white;
+            padding: 15px 25px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .container {
+            display: flex;
+        }
+
+        .sidebar {
+            width: 200px;
+            background: #2f4050;
+            color: white;
+            height: 100vh;
+            padding-top: 20px;
+        }
+
+        .sidebar h3 {
+            text-align: center;
+        }
+
+        .menu {
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+
+        .menu:hover {
+            background: #1ab394;
+        }
+
+        .main {
+            flex: 1;
+            padding: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 6px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .label-icon {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: bold;
+        }
+
+        .label-icon i {
+            color: #1ab394;
+            width: 16px;
+        }
+
+        input[type="number"], input[type="text"], input[type="file"] {
+            width: 180px;
+            padding: 10px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            background: #f9fafb;
+            transition: 0.25s;
+        }
+
+        input:focus {
+            border-color: #1ab394;
+            box-shadow: 0 0 0 2px rgba(26, 179, 148, 0.2);
+            outline: none;
+        }
+
+        /* AED input */
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper span {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 12px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .input-wrapper input {
+            padding-left: 45px;
+        }
+
+        button {
+            background: #1ab394;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #18a689;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="topbar">Stock Adjustment System</div>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h3>Menu</h3>
+        <div class="menu">Dashboard</div>
+        <div class="menu">Stock Adjustment</div>
+        <div class="menu">Reports</div>
+        <div class="menu">Settings</div>
+    </div>
+
+    <!-- Main -->
+    <div class="main">
+
+        <form action="/process" method="post" enctype="multipart/form-data">
+
+        <!-- Upload -->
+        <div class="card">
+            <h2>Upload File</h2>
+
+            <div class="form-row">
+                <div class="label-icon">
+                    <i class="fa-solid fa-file-excel"></i> Excel File
+                </div>
+                <input type="file" name="file" required>
+            </div>
+        </div>
+
+        <!-- Category -->
+        <div class="card">
+            <h2>Category Adjustment</h2>
+
+            <div class="grid">
+
+                <div class="form-row">
+                    <div class="label-icon"><i class="fa-solid fa-drumstick-bite"></i> Chicken</div>
+                    <div class="input-wrapper"><span>AED</span><input type="number" step="any" name="chicken" value="0"></div>
+                </div>
+
+                <div class="form-row">
+                    <div class="label-icon"><i class="fa-solid fa-snowflake"></i> Frozen</div>
+                    <div class="input-wrapper"><span>AED</span><input type="number" step="any" name="frozen" value="0"></div>
+                </div>
+
+                <div class="form-row">
+                    <div class="label-icon"><i class="fa-solid fa-leaf"></i> Vegetables</div>
+                    <div class="input-wrapper"><span>AED</span><input type="number" step="any" name="vegetables" value="0"></div>
+                </div>
+
+                <div class="form-row">
+                    <div class="label-icon"><i class="fa-solid fa-bread-slice"></i> Bakery</div>
+                    <div class="input-wrapper"><span>AED</span><input type="number" step="any" name="bakery" value="0"></div>
+                </div>
+
+                <div class="form-row">
+                    <div class="label-icon"><i class="fa-solid fa-pump-soap"></i> Cleaning</div>
+                    <div class="input-wrapper"><span>AED</span><input type="number" step="any" name="cleaning_items" value="0"></div>
+                </div>
+
+                <div class="form-row">
+                    <div class="label-icon"><i class="fa-solid fa-oil-can"></i> Oil</div>
+                    <div class="input-wrapper"><span>AED</span><input type="number" step="any" name="oil" value="0"></div>
+                </div>
+
+                <div class="form-row">
+                    <div class="label-icon"><i class="fa-solid fa-plus"></i> Custom</div>
+                    <input type="text" name="cat7_name" placeholder="Name">
+                </div>
+
+                <div class="form-row">
+                    <div class="label-icon"><i class="fa-solid fa-coins"></i> Custom Amount</div>
+                    <div class="input-wrapper"><span>AED</span><input type="number" step="any" name="cat7_amount"></div>
+                </div>
+
+                <div class="form-row">
+                    <div class="label-icon"><i class="fa-solid fa-box"></i> Others</div>
+                    <div class="input-wrapper"><span>AED</span><input type="number" step="any" name="others" value="0"></div>
+                </div>
+
+            </div>
+
+            <button type="submit">Process & Download</button>
+
+        </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>
